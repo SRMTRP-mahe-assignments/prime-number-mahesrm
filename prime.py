@@ -1,12 +1,21 @@
-import math
+n= int(input("Enter a number: "))
 
-n = int(input("Enter a number: "))
-if n <= 1:
-    print(False)
-else:
-    is_prime = True
-    for i in range(2, int(math.sqrt(n)) + 1):
-        if n % i == 0:
-            is_prime = False
+# define a flag variable
+flag = False
+
+if n == 0 or n == 1:
+    print(n, "is not a prime number")
+elif n > 1:
+    # check for factors
+    for i in range(2, n):
+        if (n % i) == 0:
+            # if factor is found, set flag to True
+            flag = True
+            # break out of loop
             break
-    print(is_prime)
+
+    # check if flag is True
+    if flag:
+        print(n, "is not a prime number")
+    else:
+        print(n, "is a prime number")
